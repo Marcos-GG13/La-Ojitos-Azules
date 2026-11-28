@@ -473,7 +473,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "(max-width: 520px)"
     ).matches;
 
-    const cantidadCopos = esMovil ? 45 : 90;
+    const cantidadCopos = esMovil ? 60 : 120;
 
     // Generación de números aleatorios
     const aleatorio = (min, max) =>

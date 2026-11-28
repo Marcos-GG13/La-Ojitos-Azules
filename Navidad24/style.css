@@ -54,7 +54,7 @@ body::before {
     url("imagenes/arbol-bosque.webp") center / cover no-repeat;
 }
 
-/* Capa de nieve suave cayendo en bucle */
+/*
 body::after {
   content: "";
   position: fixed;
@@ -73,7 +73,7 @@ body::after {
 @keyframes nevar {
   from { background-position: 0 0; }
   to { background-position: 80px 350px; }
-}
+}*/
 
 img {
   max-width: 100%;
