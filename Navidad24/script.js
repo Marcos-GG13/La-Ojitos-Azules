@@ -1,30 +1,19 @@
 /* ============================================
    24 PUERTAS - Script principal
-   ============================================
-   PERSONALIZA AQUÍ ABAJO
    ============================================ */
 
 const CONFIG = {
   // Nombres
-  para: "Enana",          // Nombre de tu novia
-  de: "Melón",          // Tu nombre
+  para: "Enana",          
+  de: "Melón",       
 
   // Año del calendario (importante para el bloqueo por fecha)
   año: 2026,
 
   // Pon esto en true si quieres poder abrir todas las puertas
-  // (útil mientras preparas el regalo o para probar)
   modoVistaPrevia: false,
 };
 
-/**
- * Contenido de cada día.
- * - texto: el mensaje (puede tener saltos de línea con \n)
- * - foto: ruta de la imagen (déjalo vacío "" si no hay foto)
- *
- * Coloca las fotos dentro de la carpeta /imagenes/
- * Ejemplo: "imagenes/dia1.jpg"
- */
 const DIAS = [
   { 
     dia: 1, 
@@ -164,11 +153,6 @@ const DIAS = [
     foto: "imagenes/dia24.jpg" },
 ];
 
-/* ============================================
-   NO HACE FALTA TOCAR A PARTIR DE AQUÍ
-   (salvo que quieras cambiar el comportamiento)
-   ============================================ */
-
 const STORAGE_KEY = `24puertas-${CONFIG.para}-${CONFIG.año}`;
 
 // ---------- Utilidades ----------
@@ -236,62 +220,6 @@ function mostrarToast(mensaje) {
   }, 2800);
 }
 
-/*// ---------- Generar puertas ----------
-
-function crearPuertas() {
-  const rejilla = document.getElementById("rejilla-puertas");
-  const abiertas = obtenerPuertasAbiertas();
-
-  // Orden visual un poco más interesante (no estrictamente 1-24)
-  // Puedes cambiar este array si quieres otro orden visual
-  const ordenVisual = [
-    7, 15, 1, 22, 10, 24,
-    4, 13, 9, 20, 18, 2,
-    5, 16, 11, 3, 23,
-    19, 8, 14, 12, 21,
-    17, 6
-  ];
-
-  ordenVisual.forEach((numero) => {
-    const data = DIAS.find((d) => d.dia === numero) || { dia: numero, texto: "", foto: "" };
-    const estaAbierta = abiertas.includes(numero);
-    const disponible = sePuedeAbrir(numero);
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "puerta";
-    btn.dataset.dia = numero;
-    btn.setAttribute("aria-label", `Puerta ${numero}`);
-
-    if (numero === 24) btn.classList.add("especial");
-    if (estaAbierta) btn.classList.add("abierta");
-    if (!disponible && !estaAbierta) btn.classList.add("bloqueada");
-
-    // Algunas puertas un poco más grandes para que no sea una cuadrícula aburrida
-    if ([1, 9, 11, 17, 6].includes(numero)) {
-      btn.classList.add("grande");
-    }
-
-    btn.innerHTML = `
-      <div class="puerta-interior"><span>✦</span></div>
-      <div class="puerta-hoja">
-        <span class="puerta-numero">${numero}</span>
-        ${numero === 24 ? '<div class="lazo"><div class="nudo"></div></div>' : ""}
-      </div>
-    `;
-
-    btn.addEventListener("click", () => abrirPuerta(numero, btn));
-    rejilla.appendChild(btn);
-  });
-}
-*/
-// ---------- Generar puertas ----------
-
-/**
- * Definición exacta del layout (basado en la imagen de referencia)
- * Cada puerta tiene: dia, columna de inicio, fila de inicio, ancho, alto
- * La rejilla es de 6 columnas.
- */
 const LAYOUT = [
   // Fila 1
   { dia: 7,  col: 1, row: 1, w: 1, h: 1 },
@@ -550,14 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("modal").addEventListener("click", (e) => {
     if (e.target === e.currentTarget) cerrarModal();
   });
-
-  // Tecla Escape también cierra (comportamiento nativo del <dialog>, pero por si acaso)
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") cerrarModal();
-  });
 });
-
-
 
 /* ==========================================
    GENERADOR DE NIEVE - 24 PUERTAS
