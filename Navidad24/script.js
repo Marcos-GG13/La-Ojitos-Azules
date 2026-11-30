@@ -14,7 +14,7 @@ const CONFIG = {
 
   // Pon esto en true si quieres poder abrir todas las puertas
   // (útil mientras preparas el regalo o para probar)
-  modoVistaPrevia: true,
+  modoVistaPrevia: false,
 };
 
 /**
@@ -371,9 +371,9 @@ function abrirPuerta(dia, boton) {
   if (!sePuedeAbrir(dia)) {
     const { mes, dia: diaHoy } = hoyEs();
     if (mes !== 12) {
-      mostrarToast("Todavía no es diciembre ❄️");
+      mostrarToast("Aún no estamos en diciembre ❄️");
     } else {
-      mostrarToast(`Aún no es el día ${dia}. Vuelve el día ${dia}.`);
+      mostrarToast(`Aún no estamos a día ${dia}. Vuelve a probar el día ${dia} miamooorrr.`);
     }
     return;
   }
