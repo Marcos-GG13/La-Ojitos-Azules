@@ -156,7 +156,7 @@ const DIAS = [
 const STORAGE_KEY = `24puertas-${CONFIG.para}-${CONFIG.año}`;
 
 // ---------- Utilidades ----------
-/*Activar local storage
+
 function obtenerPuertasAbiertas() {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
@@ -172,17 +172,6 @@ function guardarPuertaAbierta(dia) {
     abiertas.push(dia);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(abiertas));
   }
-}
-*/
-
-// FUNCIÓN TEMPORAL: no guarda ni lee del navegador (para poder probar sin localStorage)
-function obtenerPuertasAbiertas() {
-  // TEMPORAL: no lee del navegador (para poder probar)
-  return [];
-}
-
-function guardarPuertaAbierta(dia) {
-  // TEMPORAL: no guarda nada (para poder probar)
 }
 
 function hoyEs() {
