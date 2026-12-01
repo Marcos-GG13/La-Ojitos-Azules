@@ -711,7 +711,7 @@ img {
   position: relative;
   display: inline-block;
   width: fit-content;
-  max-width: calc(100% - 1.5rem); /* deja espacio a la izquierda para que el marco no toque el borde */
+  max-width: calc(100% - 3rem); /* deja espacio a la izquierda para que el marco no toque el borde */
   margin: 0 0 1.75rem 1.5rem;     /* izquierda: 1.5rem (mismo valor que el padding del texto); abajo: separación con el texto */
 
   border: 8px solid transparent;
