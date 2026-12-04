@@ -11,7 +11,7 @@ const CONFIG = {
   año: 2026,
 
   // Pon esto en true si quieres poder abrir todas las puertas
-  modoVistaPrevia: false,
+  modoVistaPrevia: true,
 };
 
 const DIAS = [
