@@ -150,6 +150,9 @@
         <small>Segundos</small>
       </div>
     </div>
+    <button type="button" class="btn-carta-final oculto" id="btn-carta-final">
+      Desbloquear cartita final
+    </button>
   </main>
 
   <!-- ========== MODAL DE CONTENIDO ========== -->
@@ -242,7 +245,56 @@
 
     </div>
   </dialog>
+  <!-- ========== MODAL CARTA FINAL ========== -->
+  <dialog id="modal-carta-final" class="modal">
+    <div class="modal-contenido">
+      <button type="button" class="modal-cerrar" id="btn-cerrar-final" aria-label="Cerrar">×</button>
 
+      <div class="arbol-final" aria-hidden="true">
+        <svg viewBox="0 0 240 260">
+          <!-- Estrella -->
+          <polygon class="estrella-final"
+            points="120,6 124.1,16.3 135.2,17.1 126.7,24.2 129.4,34.9 120,29 110.6,34.9 113.3,24.2 104.8,17.1 115.9,16.3" />
+
+          <!-- Copas del árbol -->
+          <polygon class="copa-final" points="120,36 80,80 160,80" />
+          <polygon class="copa-final" points="120,62 70,120 170,120" />
+          <polygon class="copa-final" points="120,100 55,160 185,160" />
+          <polygon class="copa-final" points="120,140 42,200 198,200" />
+
+          <!-- Lucecitas -->
+          <circle class="luz-final" cx="120" cy="60" r="3" />
+          <circle class="luz-final" cx="98" cy="96" r="3" />
+          <circle class="luz-final" cx="142" cy="98" r="3" />
+          <circle class="luz-final" cx="78" cy="136" r="3" />
+          <circle class="luz-final" cx="120" cy="130" r="3" />
+          <circle class="luz-final" cx="162" cy="138" r="3" />
+          <circle class="luz-final" cx="64" cy="184" r="3" />
+          <circle class="luz-final" cx="100" cy="176" r="3" />
+          <circle class="luz-final" cx="140" cy="180" r="3" />
+          <circle class="luz-final" cx="178" cy="186" r="3" />
+
+          <!-- Tronco -->
+          <rect class="tronco-final" x="110" y="200" width="20" height="24" />
+
+          <!-- Regalos -->
+          <rect class="regalo-rojo" x="40" y="222" width="42" height="30" rx="2" />
+          <rect class="lazo-regalo" x="58" y="222" width="6" height="30" />
+          <rect class="lazo-regalo" x="40" y="234" width="42" height="6" />
+
+          <rect class="regalo-dorado" x="96" y="214" width="46" height="38" rx="2" />
+          <rect class="lazo-regalo" x="116" y="214" width="6" height="38" />
+          <rect class="lazo-regalo" x="96" y="230" width="46" height="6" />
+
+          <rect class="regalo-rojo-claro" x="152" y="226" width="44" height="26" rx="2" />
+          <rect class="lazo-regalo" x="172" y="226" width="6" height="26" />
+          <rect class="lazo-regalo" x="152" y="236" width="44" height="6" />
+        </svg>
+      </div>
+
+      <p id="carta-final-texto" class="modal-texto"></p>
+    </div>
+  </dialog>
   <!-- ========== TOAST / MENSAJES ========== -->
   <div id="toast" class="toast oculto"></div>
 

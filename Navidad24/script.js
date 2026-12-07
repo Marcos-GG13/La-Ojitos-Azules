@@ -200,6 +200,8 @@ const DIAS = [
 ];
 
 const STORAGE_KEY = `24puertas-${CONFIG.para}-${CONFIG.año}`;
+// Texto de la carta final: escríbelo tú
+const CARTA_FINAL = `Escribe aquí tu última carta.`;
 
 // ---------- Utilidades ----------
 
@@ -353,6 +355,7 @@ function abrirPuerta(dia, boton) {
   boton.classList.add("abierta");
   boton.classList.remove("bloqueada");
   guardarPuertaAbierta(dia);
+  actualizarBotonCartaFinal();
 
   // Poner la foto como portada y el número en la esquina
   const data = DIAS.find((d) => d.dia === dia) || { texto: "Sorpresa vacía", foto: "" };
@@ -456,6 +459,35 @@ function cerrarModal() {
   document.getElementById("modal").close();
 }
 
+// ---------- Carta final ----------
+
+function todasLasPuertasVistas() {
+  const abiertas = obtenerPuertasAbiertas();
+  return LAYOUT.every((item) => abiertas.includes(item.dia));
+}
+
+function actualizarBotonCartaFinal() {
+  const btn = document.getElementById("btn-carta-final");
+  const listo = todasLasPuertasVistas();
+
+  btn.setAttribute("aria-disabled", String(!listo));
+  btn.classList.toggle("bloqueado", !listo);
+}
+
+function mostrarCartaFinal() {
+  if (!todasLasPuertasVistas()) {
+    mostrarToast("Abre antes las 24 puertas ❤️");
+    return;
+  }
+
+  document.getElementById("carta-final-texto").textContent = CARTA_FINAL;
+  document.getElementById("modal-carta-final").showModal();
+}
+
+function cerrarCartaFinal() {
+  document.getElementById("modal-carta-final").close();
+}
+
 // ---------- Sobre ----------
 
 function configurarSobre() {
@@ -501,6 +533,16 @@ function configurarSobre() {
 
 function actualizarCuentaAtras() {
   const ahora = new Date();
+
+  const inicioCartaFinal = new Date(CONFIG.año, 11, 24, 0, 0, 0);
+
+  if (ahora >= inicioCartaFinal) {
+    document.getElementById("cuenta-atras").classList.add("oculto");
+    document.querySelector(".pie").classList.add("oculto");
+    document.getElementById("btn-carta-final").classList.remove("oculto");
+    actualizarBotonCartaFinal();
+    return;
+  }
 
   const inicioDiciembre = new Date(CONFIG.año, 11, 1, 0, 0, 0);
   const finalDiciembre = new Date(CONFIG.año, 11, 25, 0, 0, 0);
@@ -567,6 +609,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-cerrar").addEventListener("click", cerrarModal);
   document.getElementById("modal").addEventListener("click", (e) => {
     if (e.target === e.currentTarget) cerrarModal();
+  });
+  document.getElementById("btn-carta-final").addEventListener("click", mostrarCartaFinal);
+  document.getElementById("btn-cerrar-final").addEventListener("click", cerrarCartaFinal);
+  document.getElementById("modal-carta-final").addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) cerrarCartaFinal();
   });
 });
 

@@ -1677,3 +1677,131 @@ body {
   width: 100%;
   height: 100%;
 }
+
+/* ========== BOTÓN CARTA FINAL ========== */
+
+.btn-carta-final {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 14px 28px;
+  border: 1px solid var(--dorado);
+  border-radius: 999px;
+  background: linear-gradient(145deg, var(--rojo), var(--rojo-oscuro));
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(194, 59, 59, 0.3);
+  animation: aparecer 0.7s ease;
+  transition: transform 0.25s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+.btn-carta-final:hover {
+  transform: scale(1.05);
+}
+
+.btn-carta-final:active {
+  transform: scale(0.97);
+}
+
+/* Bloqueado hasta abrir las 24 puertas al menos una vez */
+.btn-carta-final[aria-disabled="true"] {
+  opacity: 0.5;
+  filter: grayscale(0.4);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-carta-final[aria-disabled="true"]:hover {
+  transform: none;
+}
+
+/* ========== ÁRBOL DE LA CARTA FINAL ========== */
+
+.arbol-final {
+  padding-inline: 1.5rem;
+}
+
+.arbol-final svg {
+  display: block;
+  width: min(240px, 70vw);
+  height: auto;
+  margin: 0 auto 1.25rem;
+  overflow: visible;
+}
+
+.copa-final {
+  fill: #1f5a4f;
+}
+
+.tronco-final {
+  fill: #5a3b26;
+}
+
+.regalo-rojo {
+  fill: var(--rojo);
+}
+
+.regalo-rojo-claro {
+  fill: var(--rojo-claro);
+}
+
+.regalo-dorado {
+  fill: var(--dorado);
+}
+
+.lazo-regalo {
+  fill: var(--texto);
+  opacity: 0.85;
+}
+
+.luz-final {
+  fill: #f7d98a;
+  filter: drop-shadow(0 0 4px #f7d98a);
+  animation: luz-final-parpadeo 2.4s ease-in-out infinite alternate;
+}
+
+.luz-final:nth-of-type(even) {
+  animation-delay: -1.2s;
+}
+
+@keyframes luz-final-parpadeo {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.estrella-final {
+  fill: #f5d98b;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 6px #f5d98b);
+  animation: estrella-final-brillo 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes estrella-final-brillo {
+  from {
+    opacity: 0.7;
+    transform: scale(0.9);
+    filter: drop-shadow(0 0 4px #d4a84b);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 16px #f5d98b);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .luz-final,
+  .estrella-final {
+    animation: none;
+  }
+}
