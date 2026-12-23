@@ -11,7 +11,7 @@ const CONFIG = {
   año: 2026,
 
   // Pon esto en true si quieres poder abrir todas las puertas
-  modoVistaPrevia: false,
+  modoVistaPrevia: true,
 };
 
 const DIAS = [
@@ -200,6 +200,12 @@ const DIAS = [
 ];
 
 const STORAGE_KEY = `24puertas-${CONFIG.para}-${CONFIG.año}`;
+// Texto de la carta final: escríbelo tú
+const CARTA_FINAL = `
+Hola miamor, ya estamos a 24 de diciembre y hoy has abierto la última puerta de nuestro calendario. Espero que lo hayas disfrutado muchísimo y que te haya ayudado a sentirme un poquito más cerca incluso cuando no estábamos juntitos. También espero que entre todas las cartitas y las fotitos te haya quedado un poquito más claro lo muchísimo que te quiero y lo muchisiisisisimooo que te adoro amor de mi vida. Porque si miamor, eres el amor de mi vida y siempre vas a serlo. Está claro que el destino cruzó nuestros caminos para enlazarlos y que nunca más se soltasen miamor, porque tú y yo estamos hechos el uno para el otro y nunca vamos a separarnos mivida. Vamos a construir nuestra familia, nuestro hogar y nuestra historia juntitos miamor, y vamos a hacerlo los dos solitos sin nadie más de por medio mivida.
+
+No sabes lo feliz que me hace que hayamos podido pasar juntitos nuestra primera Navidad amor y no sabes las ganitas que tengo de pasar muchisisismas navidades más contigo mivida y de hacer muchísimos planes juntitos y de disfrutar de nuestra compañía y de todas las aventuras que viviremos juntitos miamor. Espero que te haya encantado este calendario de adviento miamooorrr. Y feliz Navidad mivida jejeje. Yo ya tengo todo lo que siempre he deseado mivida porque te tengo a ti a mi ladito miamor. Eres lo que siempre he querido miamor y eres mi regalo de Navidad perfecto. Te adoroooooo infinitamenteeeee amoooorrrr de mi vidaaaaa ❤️❤️❤️.
+`;
 
 // ---------- Utilidades ----------
 
@@ -353,6 +359,7 @@ function abrirPuerta(dia, boton) {
   boton.classList.add("abierta");
   boton.classList.remove("bloqueada");
   guardarPuertaAbierta(dia);
+  actualizarBotonCartaFinal();
 
   // Poner la foto como portada y el número en la esquina
   const data = DIAS.find((d) => d.dia === dia) || { texto: "Sorpresa vacía", foto: "" };
@@ -456,6 +463,35 @@ function cerrarModal() {
   document.getElementById("modal").close();
 }
 
+// ---------- Carta final ----------
+
+function todasLasPuertasVistas() {
+  const abiertas = obtenerPuertasAbiertas();
+  return LAYOUT.every((item) => abiertas.includes(item.dia));
+}
+
+function actualizarBotonCartaFinal() {
+  const btn = document.getElementById("btn-carta-final");
+  const listo = todasLasPuertasVistas();
+
+  btn.setAttribute("aria-disabled", String(!listo));
+  btn.classList.toggle("bloqueado", !listo);
+}
+
+function mostrarCartaFinal() {
+  if (!todasLasPuertasVistas()) {
+    mostrarToast("Abre antes las 24 puertas ❤️");
+    return;
+  }
+
+  document.getElementById("carta-final-texto").textContent = CARTA_FINAL;
+  document.getElementById("modal-carta-final").showModal();
+}
+
+function cerrarCartaFinal() {
+  document.getElementById("modal-carta-final").close();
+}
+
 // ---------- Sobre ----------
 
 function configurarSobre() {
@@ -501,6 +537,16 @@ function configurarSobre() {
 
 function actualizarCuentaAtras() {
   const ahora = new Date();
+
+  const inicioCartaFinal = new Date(CONFIG.año, 11, 24, 0, 0, 0);
+
+  if (ahora >= inicioCartaFinal) {
+    document.getElementById("cuenta-atras").classList.add("oculto");
+    document.querySelector(".pie").classList.add("oculto");
+    document.getElementById("btn-carta-final").classList.remove("oculto");
+    actualizarBotonCartaFinal();
+    return;
+  }
 
   const inicioDiciembre = new Date(CONFIG.año, 11, 1, 0, 0, 0);
   const finalDiciembre = new Date(CONFIG.año, 11, 25, 0, 0, 0);
@@ -567,6 +613,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-cerrar").addEventListener("click", cerrarModal);
   document.getElementById("modal").addEventListener("click", (e) => {
     if (e.target === e.currentTarget) cerrarModal();
+  });
+  document.getElementById("btn-carta-final").addEventListener("click", mostrarCartaFinal);
+  document.getElementById("btn-cerrar-final").addEventListener("click", cerrarCartaFinal);
+  document.getElementById("modal-carta-final").addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) cerrarCartaFinal();
   });
 });
 
